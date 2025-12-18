@@ -1,0 +1,30 @@
+[package]
+name = "dummy_device_iottalk_v1_rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1.35", features = ["full"] }
+reqwest = { version = "0.11", features = ["json", "native-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rumqttc = { version = "0.24", features = ["use-native-tls"] }
+chrono = "0.4"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+thiserror = "1.0"
+anyhow = "1.0"
+rand = "0.8"
+opencv = { version = "0.97.2", features = ["videoio", "imgproc", "highgui"] }
+parking_lot = "0.12.5"
+
+[lib]
+name = "dummy_device"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dai"
+path = "src/bin/dai.rs"
+
+[[bin]]
+name = "agent"
+path = "src/bin/agent.rs"
